@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="description" content="Portfolio de Marc Eliel Guédé : chargé de communication, community manager, créateur de sites vitrines et de logiciels sur mesure à Abidjan.">
-<meta name="theme-color" content="#07080b">
+<meta name="theme-color" content="#dcdcdc">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Marc Eliel GUEDE · Communication & création digitale">
 <meta property="og:description" content="Sites vitrines, stratégie de communication et logiciels sur mesure. Abidjan, déplacements possibles.">
@@ -307,6 +307,28 @@ html.cx #pv{display:block}#pv.on{opacity:1}
 @media(prefers-reduced-motion:reduce){.big .out,.rbar{animation:none}.rbar{transform:none}.cover.go .rbar{animation:none}}
 @media(max-width:560px){.cm.bl{top:33%}.cm.br{left:4%;right:auto;text-align:left;top:calc(33% + 15px)}}
 @media(max-width:360px){.cm.br{display:none}}
+:root{--bg:#dcdcdc;--fg:#111;--mut:#555;--card:#ececec;--line:rgba(0,0,0,.14);--y:#ff4b2b;--b:#111;color-scheme:light}
+html{background:#dcdcdc}
+body{background-image:radial-gradient(rgba(0,0,0,.13) 1px,transparent 1.2px);background-size:26px 26px}
+header{background:rgba(220,220,220,.94);border-bottom:1px solid rgba(0,0,0,.14)}
+#studio,.pin-in,.why{--bg:#07080b;--fg:#f4f4f1;--mut:#9aa0ad;--card:#0f1117;--line:#232734;--y:#ff6a3d;--b:#4f8cff;color:var(--fg)}
+#studio{background:#07080b;border-radius:28px;padding:22px}
+.btn{background:#111;color:#fff}.btn:hover{background:var(--y)}
+.btn.o{background:none;color:var(--fg);border:1px solid rgba(0,0,0,.3)}.btn.o:hover{background:none;border-color:var(--y)}
+#studio .btn,.pin-in .btn,.why .btn{background:#f4f4f1;color:#111}
+.pill.on,.chip.on,.lang button.on{background:#111;color:#fff;border-color:#111}
+.aur{opacity:.16}.a2{opacity:.1}
+h2{position:relative}
+h2.echo{margin-bottom:48px}
+h2.echo::after{content:attr(data-t);position:absolute;left:0;top:0;color:transparent;-webkit-text-stroke:1px var(--fg);transform-origin:50% 0;animation:wv 4.5s ease-in-out infinite;pointer-events:none;white-space:nowrap}
+.meta{display:flex;justify-content:space-between;align-items:center;padding:16px 0 4px;font:700 11px 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.meta span:first-child::before{content:"■";color:var(--y);margin-right:8px}
+.meta i{font-style:normal;font-size:18px}
+.car img{transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.car figure:nth-child(odd) img{transform:rotate(-1.4deg)}.car figure:nth-child(even) img{transform:rotate(1.2deg)}
+.car figure:hover img{transform:rotate(0) scale(1.03)}
+@media(max-width:560px){#studio{padding:14px}}
+@media(prefers-reduced-motion:reduce){h2.echo::after{animation:none}}
 </style>
 </head>
 <body>
@@ -638,6 +660,10 @@ addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-dpx,
 addEventListener('pointerup',function(e){if(!drag)return;drag=false;if(moved<6){var c=e.target.closest&&e.target.closest('.wc');if(c){lb.querySelector('img').src=c.querySelector('img').src;lb.hidden=false}}wvel=Math.max(-250,Math.min(250,wvel))});
 function greet(){var h=new Date().getHours(),f=L==='fr';$('gr').textContent=f?(h<12?'Bonjour,':h<18?'Bon après-midi,':'Bonsoir,'):(h<12?'Good morning,':h<18?'Good afternoon,':'Good evening,')}
 var _s4=setL;setL=function(l){_s4(l);greet()};
+var MV=[['a-propos','02 — À propos','02 — About'],['services','03 — Services','03 — Services'],['projets','04 — Projets','04 — Projects'],['scenario','05 — Scénario','05 — Story'],['contact','06 — Contact','06 — Contact']];
+MV.forEach(function(m){var l=map[m[0]];if(!l)return;var d=document.createElement('div');d.className='meta';d.hidden=true;d.innerHTML='<span data-fr="'+m[1]+'" data-en="'+m[2]+'"></span><i>⊕</i>';l[0].parentNode.insertBefore(d,l[0]);l.unshift(d)});
+function echoes(){document.querySelectorAll('h2:not(.pt)').forEach(function(h){var t=h.textContent;h.setAttribute('data-t',t);h.classList.toggle('echo',t.length<=14)})}
+var _s5=setL;setL=function(l){_s5(l);echoes()};
 setL(/^en/i.test(navigator.language||'')?'en':'fr');
 </script>
 </body>
